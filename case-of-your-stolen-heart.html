@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Case of Your Stolen Heart</title>
+<style>
+:root{--plum:#2a1020;--wine:#6b1d3a;--rose:#d9a0ab;--cream:#f6ead8;--paper:#efe0c8;--ink:#2b1a1c;--red:#b3202f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--plum);color:var(--cream);font:17px/1.6 Georgia,'Times New Roman',serif;transition:background 1.5s}
+.type{font-family:'Courier New',Courier,monospace}
+main{max-width:760px;margin:0 auto;padding:22px 16px 70px}
+.c{background:var(--paper);color:var(--ink);padding:24px 22px;margin:16px 0;border-radius:3px;box-shadow:0 6px 24px #0007;position:relative;background-image:repeating-linear-gradient(0deg,#0000 0 27px,#0000000a 27px 28px)}
+h1,h2{font-weight:700;margin:.2em 0;line-height:1.15;color:var(--wine)}
+h1{font-size:clamp(30px,7vw,48px)}h2{font-size:clamp(22px,5vw,30px)}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);padding:2px 12px;font:700 15px 'Courier New',monospace;transform:rotate(-4deg);letter-spacing:2px}
+.red{background:#1a0a10;color:#1a0a10;padding:0 6px;user-select:none}
+.red:hover{color:#fff}
+button,label.b{display:inline-block;background:var(--wine);color:var(--cream);border:0;padding:12px 22px;font:700 16px Georgia,serif;cursor:pointer;border-radius:2px;margin:6px 6px 6px 0}
+button:hover,label.b:hover{background:var(--red)}button.g{background:#8a6d6a}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input[type=text]{width:100%;padding:12px;font:18px 'Courier New',monospace;border:2px solid var(--wine);background:#fff9ee;color:var(--ink);text-transform:uppercase}
+input[type=file]{display:none}
+.board{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.board b{width:38px;height:48px;border:2px dashed #8a6d6a;display:grid;place-items:center;font:700 26px 'Courier New',monospace;background:#fff6e6;color:var(--wine)}
+.board b.on{border:2px solid var(--wine);animation:pop .6s}
+@keyframes pop{0%{transform:scale(.3) rotate(-20deg);opacity:0}70%{transform:scale(1.25)}100%{transform:none;opacity:1}}
+.ev{border-left:4px solid var(--wine);padding:6px 12px;margin:8px 0;background:#00000010}
+.fb{min-height:24px;font-weight:700;color:var(--red)}.ok{color:#2b6b3c}
+.pol{background:#fffaf0;padding:12px 12px 16px;transform:rotate(-1.5deg);box-shadow:0 4px 14px #0005;max-width:360px;margin:14px auto;text-align:center}
+.pol .im{aspect-ratio:1;background:#e8d5d0;display:grid;place-items:center;overflow:hidden;color:#8a6d6a;font-size:14px;padding:10px}
+.pol img,.pol video{width:100%;height:100%;object-fit:cover}
+.hand{font-family:'Segoe Script','Bradley Hand','Comic Sans MS',cursive;font-size:19px;line-height:1.5;color:var(--ink)}
+.big{font:700 clamp(70px,22vw,130px) 'Courier New',monospace;color:var(--wine);text-align:center;animation:pop .8s;line-height:1}
+.bar{height:6px;background:#0003;margin:10px 0}.bar i{display:block;height:100%;background:var(--red);transition:width 1s}
+.fade{opacity:0;animation:in 1.4s forwards}@keyframes in{to{opacity:1}}
+.scene{text-align:center}
+.chat{max-width:520px;margin:20px auto;text-align:left}
+.who{font:13px 'Courier New',monospace;color:var(--rose);margin:16px 4px 3px}.me .who{text-align:right}
+.m{background:#3a1b2c;border-radius:16px;padding:9px 14px;margin:4px 0;display:table;max-width:85%;box-shadow:0 0 18px #d9a0ab22;opacity:0;animation:in .9s forwards}
+.me .m{background:#8a3454;margin-left:auto}
+.warm{color:var(--cream)}.warm .t{color:var(--rose);font-size:15px;letter-spacing:2px}
+.lt{background:#fbf1e1;color:var(--ink);padding:28px;border-radius:3px;box-shadow:0 0 50px #d9a0ab66;margin:20px 0}
+.lt .hand{white-space:pre-wrap}
+footer{text-align:center;margin-top:30px}footer button{background:none;border:1px solid #8a6d6a;color:#b79ca0;font-size:13px}
+
+.binder{--bp:52px;position:relative;margin:12px 0;padding:22px 34px 52px var(--bp);border-radius:8px 14px 14px 8px;background:linear-gradient(135deg,#7d2547,#4b1229 70%);box-shadow:0 18px 44px #000b,inset 0 0 0 2px #ffffff14,inset 8px 0 14px #0007}
+.binder:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-radial-gradient(circle at 20% 30%,#0000 0 2px,#0000000f 2px 3px)}
+.binder>.c{margin:0;z-index:1;padding:26px 20px 26px 38px}
+.rings{position:absolute;left:10px;top:22px;bottom:52px;width:calc(var(--bp) + 14px);display:flex;flex-direction:column;justify-content:space-around;z-index:2;pointer-events:none}
+.rings i{height:26px;border:5px solid #d5d8de;border-radius:30px;box-shadow:inset 0 2px 2px #fffc,inset 0 -2px 3px #0006,0 4px 6px #0008}
+.holes{position:absolute;left:14px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-around}
+.holes u{display:block;width:16px;height:26px;position:relative}
+.holes u:after{content:'';position:absolute;inset:5px 0;border-radius:50%;background:#4b1229;box-shadow:inset 0 2px 4px #000c}
+.tabs{position:absolute;right:4px;top:46px;display:flex;flex-direction:column;gap:8px}
+.tabs span{writing-mode:vertical-rl;width:40px;padding:10px 7px 10px 17px;border-radius:0 6px 6px 0;font:700 11px 'Courier New',monospace;letter-spacing:2px;text-align:center;color:#2b1a1c;box-shadow:0 2px 4px #0006}
+.tabs span:nth-child(1){background:#e8c9a0}.tabs span:nth-child(2){background:#d9a0ab}.tabs span:nth-child(3){background:#9db8a3}
+.blabel{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;padding:5px 14px;background:#f6ead8;color:#2b1a1c;font:700 11px 'Courier New',monospace;letter-spacing:2px;border:1px solid #b7a58a;border-radius:2px;box-shadow:0 2px 4px #0006}
+@media(max-width:520px){.binder{--bp:42px;padding-right:30px}.binder>.c{padding:22px 14px 22px 34px}.blabel{font-size:9px;letter-spacing:1px}}
+.slam{display:block;width:max-content;max-width:100%;margin:30px auto;padding:6px 20px;border:6px solid #e5484d;color:#e5484d;font:900 clamp(32px,10vw,64px) 'Courier New',monospace;letter-spacing:4px;transform:rotate(-6deg);animation:slam .5s cubic-bezier(.2,2,.4,1) both}
+@keyframes slam{from{transform:scale(3) rotate(-14deg);opacity:0}to{transform:rotate(-6deg);opacity:.95}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style></head><body><main id="app"></main>
+<footer><button id=rb onclick="reset()">Restart investigation</button></footer>
+<script>
+/* ===== ADD YOUR IMAGES / VIDEOS HERE =====
+   Use a file path ('img/1.jpg'), a URL, or a data: URI. Use an array for several: ['a.jpg','b.jpg'].
+   m0-m7 = memory after case 1-8 | letter = end page | closed = Case Closed page */
+const IMAGES={
+  m0:'img1.jpg',
+  m1:'img2.jpg',
+  m2:'img3.jpg',
+  m3:'img4.jpg',
+  m4:'img5.jpg',
+  m5:'img6.jpg',
+  m6:'img7.jpg',
+  m7:'img8.jpg',
+  letter:'img9.jpg',
+  closed:'closed.jpg'
+};
+const HIDE_EMPTY=false; // true = hide empty photo slots entirely
+const BIND=`<div class=rings><i></i><i></i><i></i></div><div class=tabs><span>CASE</span><span>EVIDENCE</span><span>VERDICT</span></div>`;
+const WORD='MEHANKSH';
+const C=[
+{t:'The First Clue',L:'M',a:['6'],
+ q:`<b>Exhibit A: the first conversation on record between the suspect and the victim.</b> A staircase. An exhausted victim. A suspect with water, who must hand over exactly <b>4 units</b> (don't ask why 4).<br>You have a 5-unit jug and a 3-unit jug, both empty. Fill, empty and pour each count as one move.
+ <div id=w></div><b>What is the fewest number of moves that gets exactly 4 into the 5-unit jug?</b>`,
+ w(){let a=0,b=0,n=0;const el=document.getElementById('w'),O=[['Fill 5',()=>a=5],['Fill 3',()=>b=3],['Empty 5',()=>a=0],['Empty 3',()=>b=0],['Pour 5→3',()=>{let t=Math.min(a,3-b);a-=t;b+=t}],['Pour 3→5',()=>{let t=Math.min(b,5-a);b-=t;a+=t}]];
+  const dr=()=>{el.innerHTML=`<div class=ev>5-jug: <b>${a}</b> · 3-jug: <b>${b}</b> · moves: <b>${n}</b> ${a==4?'✔ 4 measured':''}</div>`+O.map((o,i)=>`<button class=g onclick="J(${i})">${o[0]}</button>`).join('')+`<button onclick="J(-1)">Reset jugs</button>`};
+  window.J=i=>{if(i<0){a=b=n=0}else{O[i][1]();n++}dr()};dr()},
+ h:['Play with the jugs above. Try filling the 5 first, then pouring it into the 3.','Fill 5, pour into 3, empty 3, pour 5 into 3, fill 5, pour into 3. Count the moves.'],
+ e:'Fill 5, pour 5→3, empty 3, pour 5→3, fill 5, pour 5→3. The 5-jug is left with exactly 4, in 6 moves.',
+ cap:'Some stories begin with a grand gesture. Ours began with a tired boy, a staircase, and a little water. Our first recorded conversation.'},
+{t:'The ECE Project',L:'E',a:['11101'],
+ q:`ECE ma'am's project. The suspect and the victim went out to buy the stuff, and the shop was nearby. After buying it, the victim insisted she eat, and she did. Later, while they were building it, he held her arm like a hope that it works, like she needed a support. A circuit decides whether the project works:<br>
+ <div class="ev type">[Stuff bought] AND [Nearby shop] → gate 1<br>[He insisted] AND NOT [She refuses] → gate 2<br>[He held her arm] → gate 3<br>Gate 1 AND Gate 2 AND Gate 3 → 💡 It works</div>
+ <div id=w></div><b>Set the switches so the light turns on. Enter the five switch values in order (e.g. 01010).</b>`,
+ w(){const el=document.getElementById('w'),k=[0,0,0,0,0],N=['Stuff bought','Nearby shop','He insisted she eat','She refuses','He held her arm'];
+  window.T=i=>{k[i]^=1;dr()};
+  const dr=()=>{const on=k[0]&&k[1]&&k[2]&&!k[3]&&k[4];el.innerHTML=N.map((x,i)=>`<label class=ev style="display:block"><input type=checkbox ${k[i]?'checked':''} onchange="T(${i})"> ${x}</label>`).join('')+`<div class=ev>💡 It works: <b>${on?'ON':'off'}</b> · switches: ${k.join('')}</div>`};dr()},
+ h:['An AND gate needs every input to be on.','The NOT gate flips its input, so "She refuses" must be off.','A project works better with support. Make sure he held her arm.'],
+ e:'Stuff 1, shop 1, insisted 1, refuses 0, arm held 1: 11101. Only one setting lights the bulb.',
+ cap:'We went out to buy the stuff, and you insisted I eat. I did. Then, while we were building it, you held my arm like a hope that it works, like I needed the support. You probably thought it was nothing. I remember it. They say the way to a heart is through the stomach. Annoyingly accurate.'},
+{t:'The Library File',L:'H',a:['LIBRARY'],
+ q:`Case file: <b>The Distraction</b>.<br>The victim had offered his hand. He had asked for it. The suspect, shy, said no every time.<br>Then, on the day in question, the victim was deep in conversation with Adhrt. The suspect struck, secretly. He could not react.<br><br>
+ The scene of the crime is scrambled: <span class=type style="font-size:24px">Y R B R A L I</span><br>
+ Witness: "A man kept saying <i>sit far away please</i>."<br><br><b>Where did the first hand-hold happen?</b>`,
+ h:['Who kept telling them to sit far away?','Unscramble the seven letters: a place full of books.'],
+ e:'YRBRALI unscrambles to LIBRARY. While he talked to Adhrt, she took his hand.',
+ cap:'Turns out the secret to holding your hand was distraction. Thank you for your service, Adhrt.'},
+{t:'The Compatibility Test',L:'A',a:['AK'],
+ q:`Filed from Unimall, where the suspects were eventually caught kissing by security. Big trouble. Hugeee. Before the arrest, the Department ran a compatibility check, written the only way the investigator will respect it:
+ <div class="ev type" style="font-size:15px">1143. Longest Common Subsequence<br>Given two strings <b>text1 = "MEHAK"</b> and <b>text2 = "AKANKSH"</b>, return the longest string that appears in both, in order, though not necessarily next to each other.<br>Constraints: both names are very much real. Time: O(n·m). Feelings: unbounded.</div>
+ <b>What is the longest thing they share? (Enter the string, not the length.)</b>`,
+ h:['Build a grid with MEHAK down the side and AKANKSH across the top. A matching letter adds 1 to the diagonal cell, otherwise take the larger of the cell above or to the left.','Look for letters that appear in the same order in both names. There is no M or E in the second name.'],
+ e:'The only length-2 subsequence common to both is "AK" (A then K). Nothing of length 3 exists. LCS = AK, the part of one name that lives inside the other.',
+ cap:'The longest thing we share is AK. Meanwhile at Unimall: two people disappearing, playing Pokémon, eating, fighting, and getting caught kissing by security. Big trouble. Hugeee.'},
+{t:'The Peace Offering',L:'N',a:['CHAI'],
+ q:`The establishment is "Nunnu ki ____". The suspect's alias is "Nerdy____". The same word fills both blanks.<br><br>
+ It is also what the victim always got her, so that she would not kill him. (Hahaha.)<br><br><b>What is the word?</b>`,
+ h:['It is hot, it comes in a cup, and it keeps the suspect from becoming dangerous.','Four letters. It starts with C.'],
+ e:'CHAI. "Nunnu ki Chai", "Nerdychai", and the thing the detective always brought so that he would live.',
+ cap:'Some people collect souvenirs. We apparently collect chai memories. Jim gave Pam a teapot. I got a nerdychai. I think I won.'},
+{t:'The Date Spot Nominations',L:'K',a:['TRAIN','ATRAIN','TRAINS'],
+ q:`The Department requires a ruling on the <b>most unromantic date spot in recorded history</b>. The evidence:
+ <div class=ev>It has a conductor, but it is not an orchestra.</div><div class=ev>It has a ticket inspector instead of a waiter.</div><div class=ev>Your seat is chosen by strangers and their bags.</div><div class=ev>The only music is announcements. The only candlelight is a delayed signal.</div><div class=ev>It tells you to mind the gap, the closest thing it has to relationship advice.</div><div class=ev>It also hosted the first kiss, the one where teeth clashed. Lol.</div>
+ <b>Which location is it?</b> `,
+ h:['It runs on tracks and is never on time.','It begins with T and ends with N. Think platforms.'],
+ e:'A train. Zero ambience, maximum delays, and the venue of the first kiss where teeth clashed.',
+ cap:'Most unromantic date spot: a train. Also home to our first kiss, where our teeth clashed. Lol. Luckily we preferred Ovenexpress, where pizza tastes better when it is with you. Yes, scientifically unverified but emotionally proven.'},
+{t:'The Rain Kiss',L:'S',a:['CUBBON','CUBBONPARK'],
+ q:`Weather report: it was raining, and when it rains, everything gets flipped.<br>
+ A spontaneous moment. While the victim was trying to save the suspect at the cost of his own shoulder,
+ she was looking out for a heist, a heist of a kiss, A Rain Kiss. <br>
+ The suspect had it in her bucket list of romantic crime...<br>
+ <div class="ev type" style="font-size:28px">X F Y Y L M</div>
+ <b>Flip the alphabet (A↔Z, B↔Y, C↔X...) and decode the location of the crime.</b>`,
+ h:['X is the 3rd letter from the start of the alphabet... flipped, it is the 3rd from the end.','X→C, F→U. Keep flipping.'],
+ e:'X→C, F→U, Y→B, Y→B, L→O, M→N. CUBBON.',
+ cap:'Neither of us was supposed to be kissing in public. The rain clearly had other plans.'},
+{t:'Bellandur Lake',L:'S',a:['CHARMANDER'],
+ q:`Final evidence. Three clues, one suspect:<br>
+ <div class=ev>Pokémon: A Kanto starter, Pokédex #4, a lizard whose tail flame shows its health.</div>
+ <div class=ev>Food: a veg puff, stuffed in far too quickly. The victim's mouth was left in the same state as this Pokémon's tail.</div>
+ <div class=ev>Logic: the suspect almost always wins at pokemon cards. The one she would not trust, not even once, is the evolved form of the one above.</div>
+ <b>Name the Pokémon whose tail matches the burn.</b>`,
+ h:['Kanto starters: Bulbasaur #1, Charmander #4, Squirtle #7.','The suspect would NOT trust the evolved forms. So you want the first stage.'],
+ e:'Fire-type, Kanto #4, first stage: Charmander. Hot veg puff, hotter mouth.',
+ cap:'Final evidence: a Pokémon champion with absolutely no self-control around a hot veg puff.'}
+];
+C[7].L='H';C[6].L='S';
+const D3=[['Akanksh','11:49 PM',["Dude dude listen I was just sleeping and literally woke up cuz I think I freakin wanna date you?","Is it cuz I'm suddenly sad I'm gonna lose all friends","Now I ducking can't sleep"]],
+['Mehak','',["U texted the right person na?😭",":(","Section change krwa lenge😤"]],
+['Akanksh','',["Ofcccc what do you say","But my roomies say that's not possible :<","Making new friends sucks"]],
+['Mehak','',["I need thoda time to think"]],['Akanksh','',["Alrrrr"]]];
+const D4=[['Akanksh','10:44 AM',["Yk how I was sad last night","Like I've always been a 'it is what it is' kinda person","But this time nu :<","So I was like 'wth do I like her?'","And I still don't know","So that's whyyyy","Date and find out"]],
+['Mehak','',["I mean yeaa? (Idk I'm hella shy? n so not mehak rn)"]],
+['Akanksh','',["Oooo","Why shyyyy","You got gutsss","So you accept right?"]],['Mehak','',["Yea"]],
+['Akanksh','',["Didn't think I'd get this far","Brb gotta see the manual 😂"]]];
+const LETTER=`To the love of my life<3,
+My version of her, HIM❣️
+
+He is the light of my eyes
+And the reason I came alive.
+I had family & friends, but no life,
+life I had felt so lonely, the light was fading slowly.
+I don't know what I was seekin
+'Til I found him.
+I found him
+without him I'm a mess
+There was nothing 'bout that love that made sense, I was stressed
+'Til I found him
+
+Sometimes I wonder if I chose the right person
+or if the relationship is not working.
+But there's no one else I'd rather spendmy life with. 
+I wanna grow old with you.
+I have one life and I already know who is gonna be the best & most significant part of it.
+If I had 9 lives. I'd choose you 10 times :>
+I love being your person.
+
+Happy December 4, Bhondu.
+
+Here's to every next chapter of us.
+
+Yours,
+Mehak ♡`;
+const KEY='stolenHeartV1';let S={p:0,v:'intro'},hn=0;
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const app=document.getElementById('app');
+const board=n=>`<div class=board>${[...WORD].map((l,i)=>`<b class="${i<n?'on':''}">${i<n?l:'?'}</b>`).join('')}</div>`;
+function tint(){const w=S.v=='intro'?0:Math.min(S.p/8,1),a=[42,16,32],b=[120,52,78];
+ document.body.style.background=`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*w)).join()})`;
+ if(['d3','d4','closed'].includes(S.v))document.body.style.background='#14090f';
+ if(S.v=='end')document.body.style.background='#f3dcd6'}
+const isVid=u=>/^data:video|\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u);
+function slot(id,label){const L=[].concat(IMAGES[id]||[]).filter(Boolean);
+ if(!L.length)return HIDE_EMPTY?'':`<div class=pol><div class=im>${label}</div></div>`;
+ return L.map(u=>`<div class=pol><div class=im>${isVid(u)?`<video src="${u}" controls playsinline></video>`:`<img src="${u}" alt="">`}</div></div>`).join('')}
+function chat(D,delay0){let d=delay0,h='';D.forEach(([w,t,ms])=>{h+=`<div class="${w=='Mehak'?'me':''}"><div class=who>${w}${t?' — '+t:''}</div>`;
+ ms.forEach(m=>{h+=`<div class=m style="animation-delay:${d}s">${m}</div>`;d+=1.6});h+='</div>'});return [h,d]}
+function R(keep){tint();let h='';const p=S.p;
+ if(S.v=='intro')h=`<div class=binder>${BIND}<div class="c type"><div class=holes><u></u><u></u><u></u></div><span class=stamp>CONFIDENTIAL</span><h1 style="font-family:Georgia">THE CASE OF YOUR STOLEN HEART</h1>
+ <p><i>A romantic investigation by the Department of Unresolved Feelings.</i></p>
+ <p>CASE NO. 1203<br>ASSIGNED TO: DETECTIVE BHONDU<br>BY ORDER OF: CAPT. RAYMOND HOLT<br>SUBJECT: AKANKSH<br>STATUS: HEART MISSING<br>LAST SEEN: <span class=red>UNKNOWN</span><br>PRIMARY SUSPECT: MEHAK<br>MOTIVE: EXCESSIVE AFFECTION?<br>METHOD: <span class=red>UNKNOWN</span><br>EVIDENCE RECOVERED: 0/8</p>
+ <p style="font-family:Georgia">An unusual disappearance has been reported.<br>One heart is missing.<br>The owner claims he has no idea how it happened.<br>However, preliminary investigations suggest the disappearance may be connected to a certain girl named Mehak.<br>The evidence is scattered across memories, locations, conversations, and suspiciously romantic incidents.<br>Your mission is to recover 8 classified pieces of evidence. Identify the culprit. Recover the missing heart. And discover what happened on December 3.</p>
+ <button onclick="go('ex')">ACCEPT THE CASE</button></div><div class=blabel>DEPT. OF UNRESOLVED FEELINGS</div></div>`;
+ else if(S.v=='case'){const c=C[p];h=`<div class=c><span class=stamp>EVIDENCE ${p}/8</span><div class=bar><i style="width:${p/8*100}%"></i></div>${board(p)}</div>
+ <div class="c"><h2>Case 0${p+1}: ${c.t}</h2><p>${c.q}</p>
+ <input type=text id=ans placeholder="Enter answer" autocomplete=off onkeydown="if(event.key=='Enter')check()">
+ <button onclick="check()">SUBMIT</button><button class=g onclick="hint()">Hint</button>
+ <div class=fb id=fb></div><div id=hints>${c.h.slice(0,hn).map((x,i)=>`<div class=ev>Hint ${i+1}: ${x}</div>`).join('')}</div></div>`}
+ else if(S.v=='mem'){const c=C[p-1];h=`<div class=c><span class="stamp">EVIDENCE RECOVERED ${p}/8</span><p class=type style="text-align:center;font-size:22px;margin:0"><b>Noice.</b></p><div class=big>${c.L}</div>${board(p)}
+ <p class="ev"><b>Solution:</b> ${c.e}</p>${slot('m'+(p-1),'Photo for Case 0'+p+'<br>IMAGES.m'+(p-1))}
+ <p class=hand style="text-align:center">${c.cap}</p>
+ <button onclick="nxt()">${p==8?'Reveal the word':'Next case'}</button></div>`}
+ else if(S.v=='reveal'){h=`<div class="c scene"><h2>All evidence recovered</h2>${board(8)}<p>Eight pieces of evidence.<br>Eight memories.<br>Two names.<br>One little universe.</p>
+ <h1 class=type style="letter-spacing:4px;word-break:break-all">MEHANKSH</h1><p class=hand>Mehak + Akankshh.<br>Not quite a real word.<br>But very much a real thing.</p>
+ <button onclick="go('d3')">Continue the investigation</button></div>`}
+ else if(S.v=='ex'){const [m,d]=chat(D3,1.2);h=`<div class="scene warm"><p class=t>EXHIBIT A · DECEMBER 3 · 11:49 PM</p><h2 style="color:var(--cream)">THE LAST KNOWN MESSAGES</h2><div class=chat>${m}</div>
+ <p class="fade type" style="animation-delay:${d+1}s">The owner's last words before the heart went missing.<br>Logged as evidence. Now find out where it went.</p>
+ <button class=fade style="animation-delay:${d+2.5}s" onclick="go('case')">BEGIN THE INVESTIGATION</button></div>`}
+ else if(S.v=='d3'){const [m,d]=chat(D3,2.5);h=`<div class="scene warm"><p class=t>DECEMBER 3 · 11:49 PM</p><h2 style="color:var(--cream)">THE NIGHT EVERYTHING CHANGED</h2>${'<div class=chat>'+m+'</div>'}
+ <p class=fade style="animation-delay:${d+1}s">An ordinary night.<br>A random conversation.<br>One very unexpected notification.</p>
+ <p class="fade hand" style="animation-delay:${d+3}s;color:var(--rose)">Somewhere between being afraid of losing you and wondering why he liked you, he decided to ask.</p>
+ <button class=fade style="animation-delay:${d+5}s" onclick="go('d4')">THE NEXT MORNING →</button></div>`}
+ else if(S.v=='d4'){const [m,d]=chat(D4,1.5);h=`<div class="scene warm"><p class=t>DECEMBER 4 · THE MORNING AFTER</p><h2 style="color:var(--cream)">DATE AND FIND OUT.</h2><div class=chat>${m}</div>
+ <p class="fade hand" style="animation-delay:${d+1}s">December 4.<br>The day the answer became yes.<br>The day it stopped being just you and me.<br>The day it became us.</p>
+ <button class=fade style="animation-delay:${d+4}s" onclick="go('end')">THE LAST PIECE OF EVIDENCE →</button></div>`}
+ else if(S.v=='closed'){h=`<div class="scene warm"><div class=slam>CASE CLOSED</div>
+ <p class="fade hand" style="animation-delay:1.8s;color:var(--rose)">The heart was never stolen.<br>It was given.</p>
+ <p class="fade type" style="animation-delay:4.2s;font-size:20px">...except.</p>
+ <div class="c type fade" style="animation-delay:6s;text-align:left"><span class=stamp>MEMO</span>
+ <p style="margin:10px 0">FROM: CAPT. RAYMOND HOLT<br>TO: DETECTIVE BHONDU<br>RE: CASE NO. 1203</p>
+ <p>Detective. Your report states that one (1) heart was stolen.<br>The Department has conducted a recount.<br>Your report is incorrect.</p>
+ <p><b>HEARTS REPORTED MISSING: 1<br>HEARTS ACTUALLY MISSING: 2</b></p>
+ <p>The second theft took place on December 4, immediately after the suspect said "Yea."<br>The second heart belonged to Mehak. The thief, regrettably, is you.</p></div>
+ <div class="c type fade" style="animation-delay:10s;text-align:left"><span class=stamp>FILE UPDATED</span>
+ <p style="margin:12px 0 0">CASE NO. 1204<br>STATUS: <s>HEART MISSING</s> 2 HEARTS MISSING<br>LAST SEEN: IN EACH OTHER'S POCKETS<br>PRIMARY SUSPECT: MEHAK (ALSO A VICTIM)<br>ACCOMPLICE: AKANKSH (ALSO A VICTIM)<br>METHOD: ONE TEXT. ONE "YEA."<br>MOTIVE: EXCESSIVE AFFECTION. CONFIRMED.<br>EVIDENCE RECOVERED: 8/8<br>HEARTS RETURNED: 0<br>SENTENCE: LIFE. TOGETHER.</p></div>
+ <div class=fade style="animation-delay:13s">${slot('closed','Photo of the two suspects<br>IMAGES.closed')}</div>
+ <h1 class="fade type" style="animation-delay:14s;color:var(--cream)">MEHANKSH ♡</h1>
+ <p class="fade hand" style="animation-delay:15s;color:var(--rose)">Two hearts. Two suspects.<br>Zero intention of giving them back.</p></div>`}
+ else{h=`<div class=scene style="color:var(--ink)"><h2>THE LAST PIECE OF EVIDENCE</h2><p><i>From the person accused of stealing your heart.</i></p>
+ <div class=lt><div class=hand id=lt>${LETTER.replace(/</g,'&lt;')}</div></div>
+ ${slot('letter','Handwritten letter / video note<br>IMAGES.letter')}
+ <p class=hand>Somewhere between Mehak and Akanksh, we became something of our own.</p>
+ <button onclick="go('closed')">FILE THE FINAL REPORT →</button></div>`}
+ app.innerHTML=h;if(S.v=='case'&&C[p].w)C[p].w();if(!keep)scrollTo(0,0);const a=document.getElementById('ans');if(a)a.focus()}
+function go(v){S.v=v;hn=0;save();R()}
+function nxt(){hn=0;S.v=S.p==8?'reveal':'case';save();R()}
+function hint(){const c=C[S.p];if(hn<c.h.length){hn++;R(true)}else document.getElementById('fb').textContent='No more hints. Re-read the clues carefully.'}
+function check(){const v=norm(document.getElementById('ans').value),fb=document.getElementById('fb');
+ if(!v){fb.textContent='Enter an answer first.';return}
+ if(C[S.p].a.includes(v)){S.p++;S.v='mem';hn=0;save();R()}
+ else fb.textContent='Cool cool cool cool cool. No doubt no doubt no doubt. That is not it. Re-read the clues or ask for a hint.'}
+function reset(){if(confirm('Restart the investigation? All progress will be cleared.')){S={p:0,v:'intro'};hn=0;try{localStorage.removeItem(KEY)}catch(e){}R()}}
+R();
+
+// Press Enter or → to reveal exactly the next delayed text item.
+// Don't intercept Enter while the user is typing an answer or activating a control.
+document.addEventListener('keydown', function(event) {
+  if (event.key !== 'Enter' && event.key !== 'ArrowRight') return;
+  const target = event.target;
+  if (target && (target.matches('input, textarea, button, select') || target.isContentEditable)) return;
+
+  const pending = document.querySelectorAll('.m, .fade');
+  for (const el of pending) {
+    const style = getComputedStyle(el);
+    const running = el.getAnimations().some(a => a.playState === 'running');
+    if (style.opacity !== '1' || running) {
+      el.style.animationDelay = '0s';
+      el.style.animationDuration = '0.01s';
+      el.style.opacity = '1';
+      el.getAnimations().forEach(a => a.finish());
+      event.preventDefault();
+      break; // one message/animated text block per key press
+    }
+  }
+});
+</script></body></html>
